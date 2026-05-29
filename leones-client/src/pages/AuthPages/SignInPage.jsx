@@ -1,9 +1,36 @@
-import { Link } from 'react-router-dom';
+import { useState } from 'react';
+import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
+import { DEFAULT_ADMIN, isAuthenticated, loginAdmin } from '../../utils/auth';
 
 const inputClasses =
   'mt-2 w-full rounded-2xl border border-zinc-200 bg-white px-4 py-3 text-sm text-zinc-950 shadow-sm outline-none transition placeholder:text-zinc-400 focus:border-[#c8102e] focus:ring-4 focus:ring-[#f59e0b]/20';
 
 const SignInPage = () => {
+  const navigate = useNavigate();
+  const location = useLocation();
+  const [email, setEmail] = useState(DEFAULT_ADMIN.email);
+  const [password, setPassword] = useState(DEFAULT_ADMIN.password);
+  const [error, setError] = useState('');
+
+  if (isAuthenticated()) {
+    return <Navigate to="/dashboard" replace />;
+  }
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+
+    const result = loginAdmin(email, password);
+
+    if (!result.ok) {
+      setError(result.message);
+      return;
+    }
+
+    const destination = location.state?.from?.pathname || '/dashboard';
+    setError('');
+    navigate(destination, { replace: true });
+  };
+
   return (
     <section className="overflow-hidden rounded-[2rem] border border-zinc-200 bg-white shadow-[0_24px_70px_rgba(24,24,27,0.12)]">
       <div className="border-b border-zinc-200 bg-white px-7 py-7">
@@ -21,7 +48,7 @@ const SignInPage = () => {
         </div>
       </div>
 
-      <form className="space-y-5 px-7 py-7">
+      <form className="space-y-5 px-7 py-7" onSubmit={handleSubmit}>
         <div>
           <label htmlFor="signin-email" className="text-sm font-semibold text-zinc-800">
             Email Address
@@ -32,6 +59,8 @@ const SignInPage = () => {
             placeholder="you@example.com"
             autoComplete="email"
             className={inputClasses}
+            value={email}
+            onChange={(event) => setEmail(event.target.value)}
           />
         </div>
 
@@ -45,11 +74,19 @@ const SignInPage = () => {
             placeholder="Enter your password"
             autoComplete="current-password"
             className={inputClasses}
+            value={password}
+            onChange={(event) => setPassword(event.target.value)}
           />
           <p className="mt-2 text-xs leading-5 text-zinc-500">
             Use the credentials for your Leones design account.
           </p>
         </div>
+
+        {error ? (
+          <div className="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+            {error}
+          </div>
+        ) : null}
 
         <div className="flex items-center justify-between gap-4 text-sm">
           <label className="flex items-center gap-2 text-zinc-600">
