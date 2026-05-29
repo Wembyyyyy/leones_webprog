@@ -31,11 +31,25 @@ const NavBar = () => {
             <p className="text-[10px] uppercase tracking-[0.24em] text-[#f59e0b]">BJ Web Developer</p>
           </div>
         </div>
-        <nav className="flex items-center gap-2">
-          {navItem('/', 'Home')}
-          {navItem('/about', 'About')}
-          {navItem('/articles', 'Articles')}
-        </nav>
+        <div className="flex items-center gap-3">
+          <nav className="flex items-center gap-2">
+            {navItem('/', 'Home')}
+            {navItem('/about', 'About')}
+            {navItem('/articles', 'Articles')}
+          </nav>
+          <Link
+            to="/auth/signup"
+            className="rounded-md border-2 border-[#fff7e8] px-4 py-2 text-[11px] font-black uppercase tracking-[0.18em] text-[#fff7e8] transition hover:bg-[#17365d]"
+          >
+            Sign Up
+          </Link>
+          <Link
+            to="/auth/signin"
+            className="rounded-md border-2 border-[#f59e0b] bg-[#fff7e8] px-4 py-2 text-[11px] font-black uppercase tracking-[0.18em] text-[#0c2340] shadow-[2px_2px_0_#c8102e] transition hover:-translate-y-[1px] hover:bg-[#f59e0b]"
+          >
+            Sign In
+          </Link>
+        </div>
       </div>
     </header>
   );
